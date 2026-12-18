@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدوري المصري بالأرقام — تحليل الأداء</title>
+<meta name="description" content="ترتيب الدوري المصري، أداء الفرق مع الوقت، الأهداف والمواجهات، والزمالك لاعبًا بلاعب — من نتائج المباريات.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الدوري المصري بالأرقام — تحليل الأداء">
+<meta property="og:description" content="ترتيب الدوري المصري، أداء الفرق مع الوقت، الأهداف والمواجهات، والزمالك لاعبًا بلاعب — من نتائج المباريات.">
+<link rel="stylesheet" href="./main.css">
+</head>
+<body>
+<div id="root"></div>
+<script>window.instinctFile = Object.freeze({
+  initialRoute: decodeURIComponent(location.hash.slice(1) || '/'),
+  route: function (path) {
+    if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') || path.length > 2048) return;
+    var target = '#' + path;
+    if (location.hash === target) return;
+    try { history.replaceState(null, '', target); } catch (error) { location.hash = target; }
+  },
+  asset: function (value) { return value; },
+  request: function () { return Promise.resolve({ status: 'unavailable' }); },
+  live: null
+});
+window.addEventListener('hashchange', function () {
+  var path = decodeURIComponent(location.hash.slice(1) || '/');
+  window.dispatchEvent(new CustomEvent('instinct-route', { detail: path }));
+});</script>
+<script src="./main.js"></script>
+</body>
+</html>
